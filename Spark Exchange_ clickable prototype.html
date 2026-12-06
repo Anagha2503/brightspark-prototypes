@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spark Exchange: clickable prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600..800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#FBF3FF;--card:#FFFAFF;--ink:#2B1646;--mut:#5B4778;--line:#D9C4F0;--coral:#FF8A6B;--sun:#FFD66B;--mint:#8FDCC0;--pink:#FF9BD2;--acc:#6C3FC5;--on:#2B1646;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1B0F2E;--card:#2B1646;--ink:#FBF3FF;--mut:#CDB8EA;--line:#4A3270;--acc:#C4A5FF}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1B0F2E;--card:#2B1646;--ink:#FBF3FF;--mut:#CDB8EA;--line:#4A3270;--acc:#C4A5FF}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 'DM Sans',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:inherit}
+.app{max-width:780px;margin:0 auto;padding:16px 18px 48px}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',sans-serif;line-height:1.1;margin:0}
+h1{font-size:30px;font-weight:800}h2{font-size:30px;font-weight:800;margin-bottom:6px}h3{font-size:20px;font-weight:700}
+p{margin:0 0 10px}.mut{color:var(--mut)}.sm{font-size:15px}
+header{display:flex;align-items:center;gap:12px;padding:8px 0 14px}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px;border-bottom:2px solid var(--line);margin-bottom:18px}
+nav button{font:700 15px 'DM Sans',sans-serif;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap}
+nav button[aria-current="true"]{background:var(--sun);border-color:var(--sun);color:var(--on)}
+.banner{background:var(--sun);color:var(--on);border-radius:10px;padding:8px 12px;font-size:15px;margin-bottom:16px}
+.screen[hidden]{display:none}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.card.go{cursor:pointer;border-left:8px solid var(--coral)}.card.go:hover{border-color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{font-size:14px;font-weight:700;border-radius:6px;padding:2px 9px;background:var(--mint);color:var(--on)}.tag.u{background:var(--sun)}.tag.h{background:var(--pink)}
+.btn{font:700 16px 'DM Sans',sans-serif;background:var(--coral);color:var(--on);border:0;border-radius:12px;padding:12px 20px;cursor:pointer;margin:6px 8px 6px 0}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-weight:700;margin:14px 0 4px}
+input[type=text],select,textarea{width:100%;font:400 16px 'DM Sans',sans-serif;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px}
+textarea{min-height:90px}
+.opt{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:500}.opt input{margin-top:5px}
+.note{background:var(--card);border:2px dashed var(--acc);border-radius:14px;padding:12px 14px;margin:14px 0}
+.thumb{background:var(--lavender,#EBD9FB);border-radius:14px;padding:10px;display:flex;justify-content:center;margin:10px 0}
+.contrib{border-left:6px solid var(--mint);padding:4px 0 4px 12px;margin:12px 0}
+.bar{display:flex;border-radius:10px;overflow:hidden;margin:10px 0;color:var(--on);font-weight:700;font-size:14px}
+.bar span{padding:8px 4px;text-align:center}
+.scale{display:flex;gap:8px}.scale button{width:46px;height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 17px 'DM Sans',sans-serif;cursor:pointer}.scale button.on{background:var(--mint);color:var(--on);border-color:var(--mint)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stats .card{text-align:center;margin:0}.stats b{font:800 30px 'Bricolage Grotesque',sans-serif;display:block}
+</style></head><body><div class="app">
+<header><svg aria-label="Spark Exchange logo" viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="22" fill="#FFD66B"/><path d="M24 7l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#FF8A6B" stroke="#2B1646" stroke-width="2.5" stroke-linejoin="round"/></svg><h1>Spark Exchange</h1></header>
+<nav id="nav"><button data-go="lib">Library</button><button data-go="post">Post a Spark</button><button data-go="studio">Studio Hour</button><button data-go="mine">My sparks</button></nav>
+
+<section class="screen" id="lib">
+<h2>What’s being shared</h2><p class="mut">Unfinished work is welcome here. Authors decide who sees it.</p>
+<div class="row" style="margin:12px 0"><span class="tag">All</span><span class="tag h">Help wanted</span><span class="tag u">Unfinished</span></div>
+<div class="card go" data-go="detail" tabindex="0"><h3>Cape sim that doesn’t clip</h3><p class="sm mut">Maya R., character animation</p><div class="row"><span class="tag u">Unfinished</span><span class="tag h">Help wanted</span><span class="tag">Built on by 2</span></div></div>
+<div class="card go" data-go="detail" tabindex="0"><h3>Faster facial blendshape cleanup</h3><p class="sm mut">Tomas K., technical art</p><div class="row"><span class="tag">Technique</span><span class="tag">Built on by 5</span></div></div>
+<div class="card go" data-go="detail" tabindex="0"><h3>Low-poly fog look test</h3><p class="sm mut">Priya N., environment art</p><div class="row"><span class="tag">Experiment</span><span class="tag">Built on by 1</span></div></div>
+<button class="btn" data-go="post">Post a Spark</button></section>
+
+<section class="screen" id="post" hidden>
+<h2>Post a Spark</h2><p class="mut">Share an idea, experiment or lesson. It can be rough.</p>
+<label for="t">Title</label><input type="text" id="t" value="Cape sim that doesn’t clip">
+<label for="k">What is it?</label><select id="k"><option>Unfinished idea</option><option>Experiment</option><option>Technique</option><option>Lesson learned</option></select>
+<label for="d">What have you got so far?</label><textarea id="d">The cloth passes through the shoulder on fast turns. Tried two collision setups so far.</textarea>
+<label>Who can see it?</label>
+<label class="opt"><input type="radio" name="v" value="Only you can see this draft." checked> Just me (draft)</label>
+<label class="opt"><input type="radio" name="v" value="Your team can see and build on this."> My team</label>
+<label class="opt"><input type="radio" name="v" value="Only the people you invite can see this."> People I invite</label>
+<label class="opt"><input type="radio" name="v" value="Everyone at BrightSpark can see and build on this."> Whole studio</label>
+<p class="sm mut" id="vh">Only you can see this draft.</p>
+<label class="opt"><input type="checkbox" checked> I’d like help with this</label>
+<div class="note"><b>You stay the author.</b> Anyone who builds on your Spark is credited beside your name, and you make the final call.</div>
+<button class="btn" data-go="detail">Share Spark</button><button class="btn alt" data-go="lib">Cancel</button></section>
+
+<section class="screen" id="detail" hidden>
+<h2>Cape sim that doesn’t clip</h2><p class="mut">By Maya R., character animation. Shared with animation and technical art.</p>
+<div class="row"><span class="tag u">Unfinished</span><span class="tag h">Help wanted</span></div>
+<div class="thumb"><svg aria-label="Work-in-progress sketch of a caped character" viewBox="0 0 200 110" width="260" height="143"><circle cx="100" cy="24" r="14" fill="#FF9BD2" stroke="#2B1646" stroke-width="3"/><rect x="86" y="40" width="28" height="40" rx="8" fill="#FFD66B" stroke="#2B1646" stroke-width="3"/><path d="M86 42C50 50 40 90 58 104L96 80z" fill="#6C3FC5" stroke="#2B1646" stroke-width="3"/><path d="M60 60l22 8M56 78l26 4" stroke="#FF8A6B" stroke-width="3"/></svg></div>
+<p>The cloth passes through the shoulder on fast turns. Tried two collision setups so far.</p>
+<h3 style="margin-top:18px">Built on by</h3>
+<div id="cl"><div class="contrib"><b>Tomas K.</b> <span class="tag">Technique</span><p class="sm">Try a lower substep count and a thicker collision shell on the shoulder.</p><button class="btn alt" style="padding:6px 12px;margin:0" data-thank>Say thanks</button></div>
+<div class="contrib"><b>Priya N.</b> <span class="tag">Reference</span><p class="sm">The wind setup from the fog test might help the cape settle.</p><button class="btn alt" style="padding:6px 12px;margin:0" data-thank>Say thanks</button></div></div>
+<p class="sm mut">Maya makes the final call on what to use. Contributors are credited either way.</p>
+<button class="btn" data-go="build">Build on this</button><button class="btn alt" data-go="studio">Bring it to Studio Hour</button></section>
+
+<section class="screen" id="build" hidden>
+<h2>Build on this Spark</h2><p class="mut">Add a suggestion, technique, reference or variation to Maya’s cape sim.</p>
+<label for="ty">Type of contribution</label><select id="ty"><option>Suggestion</option><option>Technique</option><option>Reference</option><option>Variation</option></select>
+<label for="bt">Your contribution</label><textarea id="bt">Baking the cape to a cache for the turn shots avoids the sim entirely.</textarea>
+<label class="opt"><input type="checkbox"> Offer a 20-minute pairing session</label>
+<div class="note">You’ll be credited as <b>Built on by You</b> beside Maya’s name. Maya decides whether to use it.</div>
+<button class="btn" id="add">Add to Spark</button><button class="btn alt" data-go="detail">Cancel</button></section>
+
+<section class="screen" id="studio" hidden>
+<h2>Open Studio Hour</h2><p class="mut">Thursday, 3:00 to 3:30 pm. Table 2, with five people from three teams.</p>
+<div class="bar" aria-label="Agenda: 5 minutes showing, 15 minutes feedback, 10 minutes next steps"><span style="flex:5;background:var(--sun)">Show 5</span><span style="flex:15;background:var(--mint)">Feedback 15</span><span style="flex:10;background:var(--pink)">Next steps 10</span></div>
+<label for="bs">Bring a Spark</label><select id="bs"><option>Cape sim that doesn’t clip</option><option>Nothing this week, I’ll just join in</option></select>
+<button class="btn" id="rsvp">Save my place</button>
+<div class="note"><b>Ground rules</b><br>Ask before advising. The author decides. Unfinished is welcome. What’s shared in the room stays there unless the author posts it.</div></section>
+
+<section class="screen" id="mine" hidden>
+<h2>My sparks</h2><p class="mut">Thanks and credit, not scores.</p>
+<div class="stats"><div class="card"><b>2</b><span class="sm">Shared</span></div><div class="card"><b>4</b><span class="sm">Built on by others</span></div><div class="card"><b>3</b><span class="sm">I built on</span></div></div>
+<h3 style="margin-top:20px">Thank-you notes</h3>
+<div class="card"><b>Tomas K.</b> built on your cape sim.<p class="sm mut" style="margin:6px 0 0">Your note: “The thicker shell fixed the clipping. Thank you.”</p></div>
+<h3 style="margin-top:20px">Quick check, shared back as a team summary</h3>
+<p>I felt safe sharing unfinished work this week.</p>
+<div class="scale" id="pulse"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+<p class="sm mut" id="pt" style="margin-top:8px">1 is not at all, 5 is completely.</p></section>
+</div>
+<script>
+var cur=null;
+function go(id){document.querySelectorAll('.screen').forEach(function(s){s.hidden=s.id!==id});
+document.querySelectorAll('#nav button').forEach(function(b){var on=b.dataset.go===id||(id==='detail'&&b.dataset.go==='lib')||(id==='build'&&b.dataset.go==='lib');b.setAttribute('aria-current',on?'true':'false')});window.scrollTo(0,0)}
+document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+if(e.target.matches('[data-thank]')){e.target.textContent='Thanked';e.target.disabled=true}
+if(e.target.id==='rsvp'){e.target.textContent='Place saved';}
+if(e.target.id==='add'){var t=document.getElementById('bt').value,ty=document.getElementById('ty').value,d=document.createElement('div');d.className='contrib';
+var b=document.createElement('b');b.textContent='You ';var s=document.createElement('span');s.className='tag';s.textContent=ty;var p=document.createElement('p');p.className='sm';p.textContent=t;d.append(b,s,p);document.getElementById('cl').appendChild(d);go('detail')}
+if(e.target.closest('#pulse')&&e.target.tagName==='BUTTON'){document.querySelectorAll('#pulse button').forEach(function(x){x.classList.remove('on')});e.target.classList.add('on');document.getElementById('pt').textContent='Thanks. In the real tool this would feed the team summary.'}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList.contains('go'))go(e.target.dataset.go)});
+document.querySelectorAll('input[name=v]').forEach(function(r){r.addEventListener('change',function(){document.getElementById('vh').textContent=r.value})});
+go('lib');
+</script></body></html>
